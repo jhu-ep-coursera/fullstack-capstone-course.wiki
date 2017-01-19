@@ -14,16 +14,16 @@
 
 Here are links to FAQs from previous courses
 * [Course 4] (https://github.com/jhu-ep-coursera/fullstack-course4/wiki/Frequently-Asked-Questions-(FAQ))
-* [Course 3 Module 1] (https://github.com/jhu-ep-coursera/fullstack-course3-module1/wiki)
-* [Course 1 Module 2] (https://github.com/jhu-ep-coursera/fullstack-course1-module2/wiki)
-* [Course 2 Module 4] (https://github.com/jhu-ep-coursera/fullstack-course2-module4-i-reviewed/wiki)
-* [Course 2 Module 2] (https://github.com/jhu-ep-coursera/fullstack-course2-module2-advanced-ar/wiki)
-* [Course 2 Module 3] (https://github.com/jhu-ep-coursera/fullstack-course2-module3-blogposts/wiki)
-* [Course 2 Module 1] (https://github.com/jhu-ep-coursera/fullstack-course2-module1-fancy_cars/wiki)
-* [Course 1 Module 1] (https://github.com/jhu-ep-coursera/fullstack-course1-module1/wiki)
-* [Course 1 Module 3] (https://github.com/jhu-ep-coursera/fullstack-course1-module3/wiki)
-* [Course 3 Module 2] (https://github.com/jhu-ep-coursera/fullstack-course3-module2/wiki)
 * [Course 3 Module 3] (https://github.com/jhu-ep-coursera/fullstack-course3-module3/wiki)
+* [Course 3 Module 2] (https://github.com/jhu-ep-coursera/fullstack-course3-module2/wiki)
+* [Course 3 Module 1] (https://github.com/jhu-ep-coursera/fullstack-course3-module1/wiki)
+* [Course 2 Module 4] (https://github.com/jhu-ep-coursera/fullstack-course2-module4-i-reviewed/wiki)
+* [Course 2 Module 3] (https://github.com/jhu-ep-coursera/fullstack-course2-module3-blogposts/wiki)
+* [Course 2 Module 2] (https://github.com/jhu-ep-coursera/fullstack-course2-module2-advanced-ar/wiki)
+* [Course 2 Module 1] (https://github.com/jhu-ep-coursera/fullstack-course2-module1-fancy_cars/wiki)
+* [Course 1 Module 3] (https://github.com/jhu-ep-coursera/fullstack-course1-module3/wiki)
+* [Course 1 Module 2] (https://github.com/jhu-ep-coursera/fullstack-course1-module2/wiki)
+* [Course 1 Module 1] (https://github.com/jhu-ep-coursera/fullstack-course1-module1/wiki)
 
 ### Installation
 -----------
