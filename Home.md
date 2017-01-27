@@ -4,7 +4,10 @@
 * [Where are the FAQs from the previous courses?](#q-where-are-the-faqs-from-previous-courses)
 
 ## Installation
-* [How to install imagemagick 6 on macOS?](#q-how-to-install-imagemagick-6-on-macOS)
+* [How can I install imagemagick 6 on macOS?](#q-how-can-i--install-imagemagick-6-on-macos)
+
+## Common Issues
+* [I get an error but when I look at my code I cannot see anything wrong with it.  What should I do?](#q-i-get-an-error-but-when-i-look-at-my-code-i-cannot-see-anything-wrong-with-it--what-should-i-do)
 
 ### General Questions
 -------
@@ -27,7 +30,42 @@ Here are links to FAQs from previous courses
 
 ### Installation
 -----------
-#### Q: How to install Imagemagick 6 on macOS?
+#### Q: How can I  install Imagemagick 6 on macOS?
 **A:** [Here] (https://www.imagemagick.org/script/binary-releases.php#macosx) is a link to installing imagemagick 6 using MacPorts. Unfortunately Homebrew will only allow you to install version 7. There are workarounds to installing version 6 using Homebrew, but we haven't gotten any of them to work.
 
 ImageMagic will not be necessary until Module 5. Prior to module 5 we will provide more info on a workaround for people who are only able to install version 7.
+
+
+### Common Issues
+-----------
+#### Q: I get an error but when I look at my code I cannot see anything wrong with it.  What should I do?
+**A:**  When working in a new language or environment it can be easy to make a mistake with syntax or mistype a function name.  After looking at the code shown in the lecture videos, and comparing it to your own, you swear there is nothing wrong with your code.  Unfortunately, the Ruby interpreter "thinks" otherwise.
+
+When this happens, and after you have given an earnest effort to try to spot the error, resort to getting the code from the course's git repository.  You can use the code from the repository to compare to your own code.  Upon comparison, look for typos, syntax errors, or missing lines.
+
+**Here's how to get the code from the course's git repository:**
+
+Sections of the course have a git tags associated with them containing the code used in the lectures.  Running `git tag` will list the available tags you can use.
+
+1. From the command prompt, type:
+`git clone git@github.com:jhu-ep-coursera/capstone_demoapp.git courseRepo`
+(You may replace `courseRepo` with whatever string you like.
+
+2. A new directory has been created called `courseRepo`.  `cd` into that directory
+
+3. Checkout using the tag relevant to the lecture you are on.  For instance, if you want to checkout the code for module2 then type the following
+> `git checkout module2.start`
+
+4. If you want to get a specific commit that was performed in module2, rather than getting the starting code, you can use the `git log` command to find that commit and check it out.
+
+Here is an example section from git log:
+     > commit 2a2eb5c2b2626d85bedf653c114e453f45791043
+>      Author: jim <ejavaguy@gmail.com>
+>      Date:   Sat Dec 3 17:42:26 2016 -0500
+
+>          added pry-byebug
+
+Now, you can use the value tied to "commit", shown in print out of the `git log` command, to jump to that specific commit.  In this case containing the code that includes the addition of pry-bybug:
+> `git checkout 2a2eb5c2b2626d85bedf653c114e453f45791043`
+
+Remember, `git clean -df` will remove files that are left over from latter branches, which might not be pertinent to earlier branches.
