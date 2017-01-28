@@ -9,6 +9,8 @@
 ## Common Issues
 * [I get an error but when I look at my code I cannot see anything wrong with it.  What should I do?](#q-i-get-an-error-but-when-i-look-at-my-code-i-cannot-see-anything-wrong-with-it--what-should-i-do)
 
+* [How do you fix the following error: "Expected string default value for '--rc'; got false (boolean)"?](#q-how-do-you-fix-the-following-error-expected-string-default-value-for---rc-got-false-boolean)
+
 ### General Questions
 -------
 #### Q: Where are the FAQs from previous courses? 
@@ -59,13 +61,20 @@ Sections of the course have a git tags associated with them containing the code 
 4. If you want to get a specific commit that was performed in module2, rather than getting the starting code, you can use the `git log` command to find that commit and check it out.
 
 Here is an example section from git log:
-> commit 2a2eb5c2b2626d85bedf653c114e453f45791043
->      Author: jim <ejavaguy@gmail.com>
->      Date:   Sat Dec 3 17:42:26 2016 -0500
 
->          added pry-byebug
+>commit 2a2eb5c2b2626d85bedf653c114e453f45791043  
+>      Author: jim ejavaguy@gmail.com  
+>      Date:   Sat Dec 3 17:42:26 2016 -0500  
+>          added pry-byebug  
 
 Now, you can use the value tied to "commit", shown in print out of the `git log` command, to jump to that specific commit.  In this case containing the code that includes the addition of pry-bybug:
 > `git checkout 2a2eb5c2b2626d85bedf653c114e453f45791043`
 
 Remember, `git clean -df` will remove files that are left over from latter branches, which might not be pertinent to earlier branches.
+
+
+#### Q: How do you fix the following error: "Expected string default value for '--rc'; got false (boolean)"?
+**A:**  Adding the following entry in your Gemfile will stop this error from happening:
+`gem 'thor', '~>0.19', '<=0.19.1'`
+
+Once added into the Gemfile run `bundle` again and try to run the rails server.  If rails hangs after trying to run it, `Ctrl+C` out of rails and try running `spring stop` at the command prompt, then try running the rails server again.
