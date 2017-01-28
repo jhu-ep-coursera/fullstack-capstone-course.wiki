@@ -59,7 +59,7 @@ Sections of the course have a git tags associated with them containing the code 
 4. If you want to get a specific commit that was performed in module2, rather than getting the starting code, you can use the `git log` command to find that commit and check it out.
 
 Here is an example section from git log:
-     > commit 2a2eb5c2b2626d85bedf653c114e453f45791043
+> commit 2a2eb5c2b2626d85bedf653c114e453f45791043
 >      Author: jim <ejavaguy@gmail.com>
 >      Date:   Sat Dec 3 17:42:26 2016 -0500
 
