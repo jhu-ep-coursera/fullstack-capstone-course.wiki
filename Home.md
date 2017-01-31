@@ -5,6 +5,7 @@
 
 ## Installation
 * [How can I install imagemagick 6 on macOS?](#q-how-can-i--install-imagemagick-6-on-macos)
+* [How to downgrade from Rails 5?](#q-how-to-downgrade-from-rails-5)
 
 ## Common Issues
 * [I get an error but when I look at my code I cannot see anything wrong with it.  What should I do?](#q-i-get-an-error-but-when-i-look-at-my-code-i-cannot-see-anything-wrong-with-it--what-should-i-do)
@@ -37,6 +38,22 @@ Here are links to FAQs from previous courses
 
 ImageMagic will not be necessary until Module 5. Prior to module 5 we will provide more info on a workaround for people who are only able to install version 7.
 
+### Q: How to downgrade from Rails 5?
+**A:** For the course, the supported Rails version is Rails 4.2.6. If you used [Rails Installer](http://railsinstaller.org/en) to download Rails 5, you can follow these instructions to downgrade to 4.2.6.
+```
+gem uninstall rails
+gem uninstall railties
+```
+An them install the version you will need:
+```
+gem install rails -v 4.2.6
+```
+
+If you have multiple versions of Rails installed, just add the version that you want to uninstall to the end of the command:
+```
+gem uninstall rails -v 4.2.6    # uninstall version 4.2.6
+gem uninstall railties -v 4.2.6
+```
 
 ### Common Issues
 -----------
