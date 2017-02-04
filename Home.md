@@ -12,7 +12,7 @@
 
 * [How do you fix the following error: "Expected string default value for '--rc'; got false (boolean)"?](#q-how-do-you-fix-the-following-error-expected-string-default-value-for---rc-got-false-boolean)
 
-* [I executed a command that timed out](#q-i-executed-a-command-that-timed-out)
+* [How can handle when I execute a command that times out?](#q-how-can-handle-when-i-execute-a-command-that-times-out)
 
 ### General Questions
 -------
@@ -96,7 +96,8 @@ Remember, `git clean -df` will remove files that are left over from latter branc
 **A:**  Adding the following entry in your Gemfile will stop this error from happening:
 `gem 'thor', '~>0.19', '<=0.19.1'`
 
-Once added into the Gemfile run `bundle` again and try to run the rails server.  If rails hangs after trying to run it, `Ctrl+C` out of rails and try running `spring stop` at the command prompt, then try running the rails server again.
+Once added into the Gemfile run `bundle` again and try to run the rails server.
 
-#### Q: I executed a command that timed out
+
+#### Q: How can handle when I execute a command that times out?
 **A:** If you execute a command that causes the terminal to timeout or just hang without doing anything, `Ctrl+C`, or if that doesn't work just kill the process. Then try running `spring stop`, then re-run your command.
