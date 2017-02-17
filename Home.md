@@ -6,13 +6,14 @@
 ## Installation
 * [How can I install imagemagick 6 on macOS?](#q-how-can-i--install-imagemagick-6-on-macos)
 * [How to downgrade from Rails 5?](#q-how-to-downgrade-from-rails-5)
+* [What is the default Postgres password?]
 
 ## Common Issues
 * [I get an error but when I look at my code I cannot see anything wrong with it.  What should I do?](#q-i-get-an-error-but-when-i-look-at-my-code-i-cannot-see-anything-wrong-with-it--what-should-i-do)
 
 * [How do you fix the following error: "Expected string default value for '--rc'; got false (boolean)"?](#q-how-do-you-fix-the-following-error-expected-string-default-value-for---rc-got-false-boolean)
 
-* [How can I handle when a rails hangs and times out?](#q-how-can-i-handle-when-a-rails-hangs-and-times-out)
+* [How do I handle when rails hangs and times out?](#q-how-di-i-handle-when-rails-hangs-and-times-out)
 
 ### General Questions
 -------
@@ -56,6 +57,22 @@ If you have multiple versions of Rails installed, just add the version that you 
 gem uninstall rails -v 4.2.6    # uninstall version 4.2.6
 gem uninstall railties -v 4.2.6
 ```
+
+#### Q: What is the default Postgres password?(#q-what-is-the-default-postgres-password)
+
+In Linux and MacOS X postgres is configured by default to only allow the user 'postgres' to connect to the Postgres database.  This way of authentication is managed by a file called 'pg_hba.conf', which is located in /var/lib/pgsql/**9.3**/data (**NOTE: In this example, the 9.3 is the specific version of postgres**).
+
+Run the following command to become user postgres:
+sudo -u postgres psql
+
+Then, at the postgres command prompt, enter the following
+
+postgres=> alter user postgres password 'apassword';
+postgres=> create user your_username createdb createuser password 'somepass';
+postgres=> create database your_username owner your_username;
+postgres=> \q
+
+Please update your_username with the username you would like to use.  This will now give you the ability to login to Postgres as yourself and connect with the password you supply.
 
 ### Common Issues
 -----------
