@@ -13,7 +13,7 @@
 
 * [How do you fix the following error: "Expected string default value for '--rc'; got false (boolean)"?](#q-how-do-you-fix-the-following-error-expected-string-default-value-for---rc-got-false-boolean)
 
-* [How do I handle when rails hangs and times out?](#q-how-di-i-handle-when-rails-hangs-and-times-out)
+* [How do I handle when rails hangs and times out?](#q-how-can-i-handle-when-a-rails-hangs-and-times-out)
 
 ### General Questions
 -------
