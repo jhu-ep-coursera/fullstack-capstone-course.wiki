@@ -15,7 +15,7 @@
 
 * [How do I handle when rails hangs and times out?](#q-how-can-i-handle-when-a-rails-hangs-and-times-out)
 
-* [How to handle attach_file related tests failing using poltergeist on Ubuntu 16.04](#q-how-to-handle-attach_file-related-tests-failing-using-poltergeist-on-Ubuntu-16.04)
+* [How to handle attach_file related tests failing using poltergeist on Ubuntu 16.04](#q-how-to-handle-attach_file-related-tests-failing-using-poltergeist-on-ubuntu-1604)
 
 ### General Questions
 -------
