@@ -15,6 +15,8 @@
 
 * [How do I handle when rails hangs and times out?](#q-how-can-i-handle-when-a-rails-hangs-and-times-out)
 
+* [How to handle attach_file related tests failing using poltergeist on Ubuntu 16.04](#q-how-to-handle-attach_file-related-tests-failing-using-poltergeist-on-Ubuntu-16.04)
+
 ### General Questions
 -------
 #### Q: Where are the FAQs from previous courses? 
@@ -118,3 +120,8 @@ Once added into the Gemfile run `bundle` again and try to run the rails server.
 
 #### Q: How can I handle when a rails hangs and times out?
 **A:** If you execute a command that causes the terminal to timeout or just hang without doing anything, `Ctrl+C`, or if that doesn't work just kill the process. Then try running `spring stop`, then re-run your command.
+
+#### Q: How to handle attach_file related tests failing using poltergeist on Ubuntu 16.04?
+**A:** For a detailed discussion of this issue, check out [this thread](https://www.coursera.org/learn/photo-tourist-web-app-capstone/discussions/all/threads/jaIko_8yEeayGgq_EacwKA/replies/UloANf9dEea0IhLPmsG3Vg/comments/oABuRf_NEeaMfg6R9vS86g?utm_medium=email&utm_source=other&utm_campaign=opencourse.discourse.photo-tourist-web-app-capstone~opencourse.discourse.Cbjo2DfLEeWnxw5wP_KHTw.jaIko_8yEeayGgq_EacwKA~oABuRf_NEeaMfg6R9vS86g).
+
+The gist of it is that this issue is caused by the [Ubuntu 16.04 installation of PhantomJS](https://bugs.launchpad.net/ubuntu/+source/phantomjs/+bug/1605628). Since there's currently not a fix for this problem, you can use the Selenium driver instead. Add `Capybara.javascript_driver = :selenium` to the top of the files where you're having problems below the `require`s.
