@@ -122,6 +122,43 @@ Once added into the Gemfile run `bundle` again and try to run the rails server.
 **A:** If you execute a command that causes the terminal to timeout or just hang without doing anything, `Ctrl+C`, or if that doesn't work just kill the process. Then try running `spring stop`, then re-run your command.
 
 #### Q: How to handle attach_file related tests failing using poltergeist on Ubuntu 16.04?
-**A:** For a detailed discussion of this issue, check out [this thread](https://www.coursera.org/learn/photo-tourist-web-app-capstone/discussions/all/threads/jaIko_8yEeayGgq_EacwKA/replies/UloANf9dEea0IhLPmsG3Vg/comments/oABuRf_NEeaMfg6R9vS86g?utm_medium=email&utm_source=other&utm_campaign=opencourse.discourse.photo-tourist-web-app-capstone~opencourse.discourse.Cbjo2DfLEeWnxw5wP_KHTw.jaIko_8yEeayGgq_EacwKA~oABuRf_NEeaMfg6R9vS86g).
+**A:** The gist of it is that this issue is caused by the [Ubuntu 16.04 installation of PhantomJS](https://bugs.launchpad.net/ubuntu/+source/phantomjs/+bug/1605628). Since there's currently not a fix for this problem, you can use the Selenium driver instead. Add `Capybara.javascript_driver = :selenium` to the top of the files where you're having problems below the `require` statements.
 
-The gist of it is that this issue is caused by the [Ubuntu 16.04 installation of PhantomJS](https://bugs.launchpad.net/ubuntu/+source/phantomjs/+bug/1605628). Since there's currently not a fix for this problem, you can use the Selenium driver instead. Add `Capybara.javascript_driver = :selenium` to the top of the files where you're having problems below the `require` statements.
+For a detailed discussion of this issue, check out [this thread](https://www.coursera.org/learn/photo-tourist-web-app-capstone/discussions/all/threads/jaIko_8yEeayGgq_EacwKA/replies/UloANf9dEea0IhLPmsG3Vg/comments/oABuRf_NEeaMfg6R9vS86g?utm_medium=email&utm_source=other&utm_campaign=opencourse.discourse.photo-tourist-web-app-capstone~opencourse.discourse.Cbjo2DfLEeWnxw5wP_KHTw.jaIko_8yEeayGgq_EacwKA~oABuRf_NEeaMfg6R9vS86g).
+
+If you can't see that thread because you weren't in that session, here are some of the important messages:
+
+Original Question
+
+> I am using Ubuntu 16.04 and the default poltergeist driver with phantomjs 2.1.1 etc
+>
+> I tried using a different jpg, save_and_open_screenshot, raising wait times to 60s. The software versions all seem okay, and I am not aware of any existing incompatibilities with phantomjs, so this is all very strange. From the screenshots, the images can be populated successfully via factories, so it is only attach_file that is failing. It is a pity as I have used poltergeist in the past for other work, just nothing to do with file uploads
+
+Instructor Response
+
+> I don't know if anything intelligent will be produced, but you can try enabling debug for poltergeist. It might be trying to tell you something.
+>
+> Also -- just thought of this.
+>
+> * Have you tried this with a pristine copy from the repository?
+> * If that works and your code is not working, try simplifying your HTML so you are 100% positive you do not have a missing closing div tag. I found that gave my live browser fits in that case and when the browser was taking up too small of a width. Finding the missing closing div tag cured all in that case.
+
+Student Response
+
+> That was actually from the images-assignment tag. I already know from earlier, having ran the whole test suite once, that tests involving attach_file are not working. So I just wanted to focus on one specific test, apart from that it can be considered pristine.
+>
+> I did try to enable debug earlier, but the output is extremely verbose (you can see many lines related to the capybara waiting mechanism for ajax) and appears to produce no warnings or outright failures. It looks more like a "no-op" than any tangible failure. I will try to include it when I get the chance to run the test again.
+>
+> As for phantomjs version, I am pretty sure that it is 2.1.1 (16.04, or Xenial, ships with this version: https://launchpad.net/ubuntu/xenial/+source/phantomjs). I did try to remove any possible older versions installed from gem or npm, but it is quite unlikely any one of them can override the system-installed phantomjs. I read about the 2.0 issue but it may or may not be related since that was supposedly fixed.
+>
+> I am going to test on a native 14.04 soon (this one will need a pre-built phantomjs 2.1.1). If that works too, then the cause is probably something within or related to the 16.04 environment.
+>
+> Yeah, it was indeed a problem with the system package version: https://bugs.launchpad.net/ubuntu/+source/phantomjs/+bug/1605628 due to some intricacies related to QtWebKit
+>
+> 14.04 with prebuilt binary: working
+>
+> 16.04 with prebuilt binary: working
+>
+> 16.04 with system package: not working
+>
+> Anyway, situations like this are unfortunate, but can happen if you have been using Linux for a while. Sometimes it can be due to a maintainer's mistake, but in this case it is something beyond his control.
